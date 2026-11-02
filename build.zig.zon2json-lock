@@ -1,0 +1,47 @@
+{
+  "zgsld-0.1.0-Q_79ag2kAwBIuOC3zFsmmkzxKthUSOuBMKVY7uPjG_D3": {
+    "name": "zgsld",
+    "url": "git+https://github.com/ashametrine/zgsld#dc8b7b272cc928107d1bd8bb718ea341de7c6ba1",
+    "hash": "sha256-ojSOI9fvByRiOAvduprHIx5LVC1D51NwFrJVAn9jNuI="
+  },
+  "clap-0.12.0-oBajB4XpAQCF1WRKnD5KOKPsnwwT_NNdAJ7Ww3irYJac": {
+    "name": "clap",
+    "url": "git+https://github.com/Hejsil/zig-clap#05faf3905e8548f5cc269a8836e154065e70128d",
+    "hash": "sha256-eSVoB23aJtVzauqSRqHwoaqL7/N253r9rrumqPqIuIo="
+  },
+  "toml-0.3.0-bV14BZeoAQAoEGgc6JzRDesbSETw5kcVEABQdwZzha8J": {
+    "name": "toml",
+    "url": "https://github.com/sam701/zig-toml/archive/9a208ed4793f7eed243194aa8e189265dd9e8f74.tar.gz",
+    "hash": "sha256-MU6ykfw8/nbct8oAqpNuig+vqqvNAAVGyLpyKMc6vH8="
+  },
+  "zig_pam-0.2.1--cHVhlRfAACBSPqUl7icb8Uxp7dbzuZiPWQNelNfi85_": {
+    "name": "zig_pam",
+    "url": "git+https://github.com/ashametrine/zig-pam#0f9ee9944a3d955ec4a26bea137871017e2c726f",
+    "hash": "sha256-T2cyYHbyp1C6B43tliFh3ZMmW1pHxRgP+weQfOm/V/k="
+  },
+  "translate_c-2.0.1-Q_BUWmpOBwCIhy--up1q6cl3OlIQE86iJU8R-bZ01aPj": {
+    "name": "translate_c",
+    "url": "git+https://codeberg.org/ziglang/translate-c?ref=2.0.1#4f5ad374e50d1a98d3da79fa5d3bda9949103bf7",
+    "hash": "sha256-rTVWaa8N/sIQaSKfY1f7UqYDzSL9HFsjIBr8ho2hYos="
+  },
+  "aro-0.0.0-JSD1QqKGNwALqBes402gHE7CP3Ga6xHS1J4mjThB3ro4": {
+    "name": "aro",
+    "url": "git+https://codeberg.org/ziglang/arocc?ref=zig-0.17.x#ffddc972f7a208bd6e254c27465407270fd8b60c",
+    "hash": "sha256-JLgx0heTDZvOhnFQV8bMCO3gJBB2e7dlnEfstd2M99c="
+  },
+  "goose-4.0.2-e9MzML9aBAAoACxMDD71qNLxfKFSWSNWg6wON_ODDnyR": {
+    "name": "goose",
+    "url": "git+https://github.com/luxluth/goose#d97a2cd849f8bfd9f07ad00fca896b677cc6ec50",
+    "hash": "sha256-Tf3ZC999UYaaCwLT6W60v6kiDXEy+/xYPdRY+34le+M="
+  },
+  "zbor-0.23.1-kr-CoAFxBAAtf328wkXbR5wHuPrfwNPjYcxI-Y8SRlN8": {
+    "name": "zbor",
+    "url": "https://codeberg.org/AshAmetrine/zbor/archive/ad1695d778ee3379b1d05e7315c3285343ecfc23.tar.gz",
+    "hash": "sha256-C9Xv95ZonCSZ393Vpb4nVDQsOXc12AQAgLemzbYXKcA="
+  },
+  "toml-0.3.0-bV14BUyoAQDjO4qvfMqxgdrsre4W1AlH7gvwpO4o9sA9": {
+    "name": "toml",
+    "url": "git+https://github.com/sam701/zig-toml#4eaf469d7d914dbe2102f0f59865f15d5415bc7b",
+    "hash": "sha256-RKw5OCMVAKmNlDjZj04j6tKI5W2mS4VxGrLwXeBRcJc="
+  }
+}

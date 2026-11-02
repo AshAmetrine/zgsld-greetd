@@ -1,0 +1,6 @@
+[terminal]
+vt = "none"
+
+[default_session]
+command = "your-greeter"
+user = "greeter"

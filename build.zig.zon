@@ -1,0 +1,23 @@
+.{
+    .name = .zgsld_greetd,
+    .version = "0.1.0",
+    .fingerprint = 0x3fd9cc712c674634,
+    .minimum_zig_version = "0.17.0",
+    .dependencies = .{
+        .zgsld = .{
+            .url = "git+https://github.com/ashametrine/zgsld#dc8b7b272cc928107d1bd8bb718ea341de7c6ba1",
+            .hash = "zgsld-0.1.0-Q_79ag2kAwBIuOC3zFsmmkzxKthUSOuBMKVY7uPjG_D3",
+        },
+        .clap = .{
+            .url = "git+https://github.com/Hejsil/zig-clap#05faf3905e8548f5cc269a8836e154065e70128d",
+            .hash = "clap-0.12.0-oBajB4XpAQCF1WRKnD5KOKPsnwwT_NNdAJ7Ww3irYJac",
+            .lazy = true,
+        },
+        .toml = .{
+            .url = "git+https://github.com/sam701/zig-toml#4eaf469d7d914dbe2102f0f59865f15d5415bc7b",
+            .hash = "toml-0.3.0-bV14BUyoAQDjO4qvfMqxgdrsre4W1AlH7gvwpO4o9sA9",
+            .lazy = true,
+        },
+    },
+    .paths = .{ "build.zig", "build.zig.zon", "src", "LICENSE", "README.md", "examples", "man" },
+}
