@@ -171,7 +171,7 @@ fn readResponse(
             const pending = self.state;
             self.state = .idle;
             return switch (pending) {
-                .authenticating, .awaiting_response => .{ .auth_result = .{ .ok = true } },
+                .authenticating, .awaiting_response => .{ .auth_result = .success },
                 .cancelling => .login_cancelled,
                 .starting => .session_accepted,
                 .idle => unreachable,
@@ -193,7 +193,7 @@ fn readResponse(
                     .success, .@"error" => {},
                     .auth_message => return error.UnexpectedEvent,
                 }
-                return .{ .auth_result = .{ .ok = false } };
+                return .{ .auth_result = .rejected };
             }
             return .{ .err = .{ .code = .internal_error, .message = err.description } };
         },

@@ -11,6 +11,7 @@ default_session: struct {
 initial_session: ?struct {
     command: []const u8,
     user: [:0]const u8,
+    service: ?[:0]const u8 = null,
 } = null,
 terminal: Terminal,
 general: struct {
@@ -126,7 +127,10 @@ pub fn parseFromFile(
     try validateConfigString(parsed.value.default_session.user);
     try validateConfigString(parsed.value.default_session.service);
     try validateConfigString(parsed.value.general.service);
-    if (parsed.value.initial_session) |session| try validateConfigString(session.user);
+    if (parsed.value.initial_session) |session| {
+        try validateConfigString(session.user);
+        if (session.service) |service| try validateConfigString(service);
+    }
     return parsed;
 }
 

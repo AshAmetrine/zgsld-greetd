@@ -65,6 +65,9 @@ fn daemonMain(init: std.process.Init) !void {
     var autologin_argv: [3][]const u8 = undefined;
     if (settings.initial_session) |autologin| {
         config.autologin.user = autologin.user;
+        config.autologin.service_name = autologin.service orelse settings.general.service;
+        // An initial session starts without interactive authentication.
+        config.autologin.authenticate = false;
         if (autologin.command.len != 0) {
             const command = try config_allocator.print("exec {s}", .{autologin.command});
             autologin_argv = .{ "/bin/sh", "-c", command };

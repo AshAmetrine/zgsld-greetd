@@ -208,10 +208,13 @@ fn responseForEvent(event: ipc.Event) !Response {
             .auth_message = message.message,
             .auth_message_type = if (message.is_error) .@"error" else .info,
         } },
-        .auth_result => |result| if (result.ok) .success else .{ .@"error" = .{
-            .error_type = .auth_error,
-            .description = "authentication failed",
-        } },
+        .auth_result => |result| switch (result) {
+            .success => .success,
+            .rejected => .{ .@"error" = .{
+                .error_type = .auth_error,
+                .description = "authentication failed",
+            } },
+        },
         .login_cancelled, .session_accepted => .success,
         .err => |err| .{ .@"error" = .{
             .error_type = .@"error",

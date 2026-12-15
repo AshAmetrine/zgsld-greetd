@@ -1,8 +1,8 @@
 {
-  "zgsld-0.1.0-Q_79arvHAwCZWVH9qA6snZ-xvHQSkByy5EQL1e6DFpAb": {
+  "zgsld-0.2.0-Q_79auYBBAD2x-vd0WMB0k5BjMJh1SAqgKsz9ue2rM-M": {
     "name": "zgsld",
-    "url": "git+https://github.com/AshAmetrine/zgsld?ref=v0.1.0#a3f384fe4190d8110bb1e88d4471e77a6289052b",
-    "hash": "sha256-JVn1zn+fP97r/epy2PC3KOsnXr5Yr4BAd+Pe+iaScN4="
+    "url": "git+https://github.com/AshAmetrine/zgsld?ref=main#a35b5a380491d1cf45b6547a1494f93366e480db",
+    "hash": "sha256-hs3y1AQRxRI6GUAI85k+KMzxxh4cRCmmLZKHnppcBps="
   },
   "clap-0.12.0-oBajB4XpAQCF1WRKnD5KOKPsnwwT_NNdAJ7Ww3irYJac": {
     "name": "clap",
