@@ -5,8 +5,8 @@
     .minimum_zig_version = "0.17.0",
     .dependencies = .{
         .zgsld = .{
-            .url = "git+https://github.com/AshAmetrine/zgsld?ref=main#a35b5a380491d1cf45b6547a1494f93366e480db",
-            .hash = "zgsld-0.2.0-Q_79auYBBAD2x-vd0WMB0k5BjMJh1SAqgKsz9ue2rM-M",
+            .url = "git+https://github.com/AshAmetrine/zgsld?ref=main#483f53841aa8134981baf81161039770d47ca75f",
+            .hash = "zgsld-0.2.0-Q_79apISBACW9KMdGWSp08qFH-y10R5PDIExAi72QHnw",
         },
         .clap = .{
             .url = "git+https://github.com/Hejsil/zig-clap#05faf3905e8548f5cc269a8836e154065e70128d",

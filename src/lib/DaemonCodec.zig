@@ -99,9 +99,9 @@ fn readEvent(
         switch (req) {
             .create_session => |r| {
                 if (std.mem.findScalar(u8, r.username, 0) != null) return error.InvalidPayload;
-                return .{ .start_auth = .{
+                return .{ .start_auth = .{ .user = .{
                     .user = try allocator.dupeSentinel(u8, r.username, 0),
-                } };
+                } } };
             },
             .post_auth_message_response => |r| return .{
                 .auth_response = r.response orelse return error.InvalidPayload,

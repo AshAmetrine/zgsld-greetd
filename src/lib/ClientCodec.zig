@@ -57,8 +57,12 @@ fn writeEvent(interface: *ipc.Codec, writer: *std.Io.Writer, event: *const ipc.E
     switch (event.*) {
         .start_auth => |auth| {
             if (self.state != .idle) return error.UnexpectedEvent;
+            const user = switch (auth) {
+                .user => |request| request.user,
+                .autologin => return error.UnexpectedEvent,
+            };
             self.clearEnv();
-            try self.writeRequest(.{ .create_session = .{ .username = auth.user } }, writer);
+            try self.writeRequest(.{ .create_session = .{ .username = user } }, writer);
             self.state = .authenticating;
         },
         .auth_response => |response| {
@@ -87,7 +91,7 @@ fn writeEvent(interface: *ipc.Codec, writer: *std.Io.Writer, event: *const ipc.E
         },
         .start_session => |request| {
             if (self.state != .idle) return error.UnexpectedEvent;
-            const session = switch (request) {
+            const session = switch (request orelse return error.UnsupportedSessionRequest) {
                 .custom => |session| session,
                 .desktop => return error.UnsupportedSessionRequest,
             };
