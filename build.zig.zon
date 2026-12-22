@@ -1,12 +1,12 @@
 .{
     .name = .zgsld_greetd,
-    .version = "0.1.0",
+    .version = "0.2.0",
     .fingerprint = 0x3fd9cc712c674634,
     .minimum_zig_version = "0.17.0",
     .dependencies = .{
         .zgsld = .{
-            .url = "git+https://github.com/AshAmetrine/zgsld?ref=main#483f53841aa8134981baf81161039770d47ca75f",
-            .hash = "zgsld-0.2.0-Q_79apISBACW9KMdGWSp08qFH-y10R5PDIExAi72QHnw",
+            .url = "git+https://github.com/ashametrine/zgsld#b9870637d5454ddff6bc056f6cdbf92eedebdf23",
+            .hash = "zgsld-0.2.0-Q_79amcoBADcy6EuLIrnHTGV70C8gNu1J2GmNqDNp2mM",
         },
         .clap = .{
             .url = "git+https://github.com/Hejsil/zig-clap#05faf3905e8548f5cc269a8836e154065e70128d",
