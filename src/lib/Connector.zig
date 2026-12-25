@@ -37,7 +37,7 @@ pub fn connect(self: *Connector) !*ipc.Connection {
             .handle = stream.socket.handle,
             .flags = .{ .nonblocking = false },
         }, &self.read_buf, &self.write_buf, .{
-            .capabilities = .{ .custom_commands = true },
+            .capabilities = .{ .custom_sessions = .{} },
             .codec = &self.codec.interface,
         });
         self.initialized = true;

@@ -44,6 +44,10 @@ pub fn build(b: *std.Build) !void {
     });
     b.step("docs", "Generate Zig API documentation").dependOn(&docs_install.step);
 
+    const test_step = b.step("test", "Run unit tests");
+    const tests = b.addTest(.{ .root_module = module });
+    test_step.dependOn(&b.addRunArtifact(tests).step);
+
     const clap = try b.dependencyLazy("clap", .{ .target = target, .optimize = optimize });
     const toml = try b.dependencyLazy("toml", .{
         .target = target,
