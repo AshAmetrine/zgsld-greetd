@@ -1,7 +1,7 @@
 //! Daemon-side greetd codec. Use one instance per connection; one reader and
 //! one writer may operate concurrently. Streams are borrowed per operation.
 const std = @import("std");
-const ipc = @import("ipc");
+const ipc = @import("daemon").ipc;
 const protocol = @import("protocol.zig");
 const Request = @import("request.zig").Request;
 const Response = @import("response.zig").Response;

@@ -59,6 +59,22 @@ const greetd = b.dependency("zgsld_greetd", .{
 exe.root_module.addImport("zgsld_greetd", greetd.module("zgsld_greetd"));
 ```
 
+### Sharing ZGSLD modules
+
+If your project already depends on ZGSLD, set `external_zgsld` to reuse its modules.
+`Connector` requires the `greeter` module, and `Endpoint` requires the `daemon` module.
+
+```zig
+const greetd = b.dependency("zgsld_greetd", .{
+    .target = target,
+    .optimize = optimize,
+    .external_zgsld = true,
+});
+const module = greetd.module("zgsld_greetd");
+module.addImport("greeter", zgsld.module("greeter"));
+exe.root_module.addImport("zgsld_greetd", module);
+```
+
 ### Building a greeter
 
 Use `zgsld_greetd.Connector` to connect your greeter to greetd through

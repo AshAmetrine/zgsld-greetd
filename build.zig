@@ -4,21 +4,29 @@ const build_zon = @import("build.zig.zon");
 pub fn build(b: *std.Build) !void {
     const target = b.standardTargetOptions(.{});
     const optimize = b.standardOptimizeOption(.{});
-    const zgsld = b.dependency("zgsld", .{
-        .target = target,
-        .optimize = optimize,
-        .x11 = false,
-    });
+
+    const external_zgsld = b.option(
+        bool,
+        "external_zgsld",
+        "Use external ZGSLD modules",
+    ) orelse false;
+
     const module = b.addModule("zgsld_greetd", .{
         .root_source_file = b.path("src/root.zig"),
         .target = target,
         .optimize = optimize,
-        .imports = &.{
-            .{ .name = "ipc", .module = zgsld.module("ipc") },
-            .{ .name = "daemon", .module = zgsld.module("daemon") },
-            .{ .name = "greeter", .module = zgsld.module("greeter") },
-        },
     });
+
+    if (external_zgsld) return;
+
+    const zgsld = try b.dependencyLazy("zgsld", .{
+        .target = target,
+        .optimize = optimize,
+        .x11 = false,
+    });
+    module.addImport("daemon", zgsld.module("daemon"));
+    module.addImport("greeter", zgsld.module("greeter"));
+
     const fmt_step = b.step("fmt", "Format source files");
     const fmt_cmd = b.addFmt(.{ .paths = b.pathList(&.{ "build.zig", "build.zig.zon", "src" }) });
     fmt_step.dependOn(&fmt_cmd.step);
@@ -32,7 +40,6 @@ pub fn build(b: *std.Build) !void {
             .target = target,
             .optimize = optimize,
             .imports = &.{
-                .{ .name = "ipc", .module = zgsld.module("ipc") },
                 .{ .name = "greeter", .module = zgsld.module("greeter") },
             },
         }),
